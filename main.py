@@ -4,10 +4,8 @@ import matplotlib.pyplot as plt
 from fastapi import FastAPI
 import uvicorn
 
-
-# =========================
 # 1-3: Participant
-# =========================
+
 class Participant:
     def __init__(self, name, city, active):
         self.name = name
@@ -32,9 +30,8 @@ class Participant:
         print("active:", self.active)
 
 
-# =========================
 # 4-6: ClubCRM
-# =========================
+
 class ClubCRM:
     def __init__(self):
         self.members = []
@@ -60,9 +57,8 @@ class ClubCRM:
                 print(m["name"])
 
 
-# =========================
-# 7-8: Generator + JSON
-# =========================
+# 7-8
+
 class CircleManager:
     def __init__(self):
         self.members = []
@@ -84,9 +80,8 @@ class CircleManager:
             json.dump(self.members, f, ensure_ascii=False, indent=4)
 
 
-# =========================
-# 9-12: Pandas analytics
-# =========================
+# 9-12
+
 class RetentionAnalyzer:
     def __init__(self):
         self.members = []
@@ -109,9 +104,8 @@ class RetentionAnalyzer:
         return (df["active"].sum() / len(df)) * 100
 
 
-# =========================
-# 13-14: FastAPI + Chart
-# =========================
+# 13-14: FastAPI
+
 class ClubAnalyticsServer:
     def __init__(self):
         self.members = [
@@ -153,9 +147,6 @@ class ClubAnalyticsServer:
         }
 
 
-# =========================
-# FASTAPI APP
-# =========================
 app = FastAPI(title="CRM API")
 server = ClubAnalyticsServer()
 
@@ -170,9 +161,6 @@ def search(city: str):
     return server.api_search_city(city)
 
 
-# =========================
-# MAIN RUN (ВСЁ ОДНО МЕСТО)
-# =========================
 if __name__ == "__main__":
 
     print("=== DEMO PART 1-12 ===")
