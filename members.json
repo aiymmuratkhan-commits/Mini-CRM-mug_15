@@ -1,0 +1,17 @@
+[
+    {
+        "name": "Aiym",
+        "city": "Almaty",
+        "active": true
+    },
+    {
+        "name": "Dana",
+        "city": "Astana",
+        "active": false
+    },
+    {
+        "name": "Ayaulym",
+        "city": "Taldykorgan",
+        "active": true
+    }
+]
